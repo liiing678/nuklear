@@ -15097,6 +15097,11 @@ nk_clear(struct nk_context *ctx)
         if (((iter->flags & NK_WINDOW_HIDDEN) ||
             (iter->flags & NK_WINDOW_CLOSED)) &&
             iter == ctx->active) {
+            iter->edit.active = nk_false;
+            iter->edit.name = 0;
+            iter->property.active = 0;
+            iter->property.name = 0;
+            iter->property.state = NK_PROPERTY_DEFAULT;
             ctx->active = iter->prev;
             ctx->end = iter->prev;
             if (!ctx->end)
@@ -16678,6 +16683,11 @@ nk_window_close(struct nk_context *ctx, const char *name)
     if (ctx->current == win) return;
     win->flags |= NK_WINDOW_HIDDEN;
     win->flags |= NK_WINDOW_CLOSED;
+    win->edit.active = nk_false;
+    win->edit.name = 0;
+    win->property.active = 0;
+    win->property.name = 0;
+    win->property.state = NK_PROPERTY_DEFAULT;
 }
 NK_API void
 nk_window_set_bounds(struct nk_context *ctx,
@@ -16762,6 +16772,11 @@ nk_window_show(struct nk_context *ctx, const char *name, enum nk_show_states s)
     if (!win) return;
     if (s == NK_HIDDEN) {
         win->flags |= NK_WINDOW_HIDDEN;
+        win->edit.active = nk_false;
+        win->edit.name = 0;
+        win->property.active = 0;
+        win->property.name = 0;
+        win->property.state = NK_PROPERTY_DEFAULT;
     } else win->flags &= ~(nk_flags)NK_WINDOW_HIDDEN;
 }
 NK_API void
