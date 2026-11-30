@@ -226,6 +226,16 @@ nk_popup_end(struct nk_context *ctx)
 
     win->buffer = popup->buffer;
     nk_finish_popup(ctx, win);
+    /* When inside a group (or any sub-window), win is a temporary
+     * window whose popup buffer state would be lost when the group
+     * ends.  Propagate the buffer markers to the real parent so that
+     * nk_finish and nk_build can correctly chain the popup commands
+     * and restore the underlying clip state as-is after the popup. */
+    if (win->parent) {
+        struct nk_window *real = win->parent;
+        real->popup.buf = win->popup.buf;
+        real->popup.buf.active = nk_true;
+    }
     ctx->current = win;
     nk_push_scissor(&win->buffer, win->layout->clip);
 }

@@ -407,9 +407,7 @@ nk_panel_end(struct nk_context *ctx)
             scroll_has_scrolling = 0;
             if ((root_window == ctx->active) && layout->has_scrolling) {
                 /* and panel is being hovered and inside clip rect*/
-                if (nk_input_is_mouse_hovering_rect(in, layout->bounds) &&
-                    NK_INTERSECT(layout->bounds.x, layout->bounds.y, layout->bounds.w, layout->bounds.h,
-                        root_panel->clip.x, root_panel->clip.y, root_panel->clip.w, root_panel->clip.h))
+                if (nk_input_is_mouse_hovering_rect(in, layout->clip))
                 {
                     /* deactivate all parent scrolling */
                     root_panel = window->layout;

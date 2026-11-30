@@ -294,8 +294,12 @@ nk_build(struct nk_context *ctx)
             goto skip;
 
         buf = &it->popup.buf;
-        cmd->next = buf->begin;
-        cmd = nk_ptr_add(struct nk_command, buffer, buf->last);
+        if (cmd) {
+            nk_size next_link = cmd->next;
+            cmd->next = buf->begin;
+            cmd = nk_ptr_add(struct nk_command, buffer, buf->last);
+            cmd->next = next_link;
+        }
         buf->active = nk_false;
         skip: it = next;
     }
